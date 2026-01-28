@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Logic Challenge – Aplikasi Zakat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Logic Challenge – Aplikasi Zakat</h1>
+      <p>UAS Matematika Logika</p>
+
+      <nav>
+        <button onclick="showPage('kalkulator')">Kalkulator</button>
+        <button onclick="showPage('infografis')">Panduan</button>
+        <button onclick="showPage('hukum')">Hukum</button>
+        <button onclick="showPage('dalil')">Dalil</button>
+        <button onclick="showPage('tabel')">Tabel Kebenaran</button>
+        <button onclick="showPage('algoritma')">Algoritma</button>
+        <button onclick="showPage('tentang')" class="active">About</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Tentang App -->
+      <section id="tentang" class="active">
+        <h2>Tentang Aplikasi</h2>
+        <p>
+          Aplikasi ini dibuat sebagai bagian dari
+          <strong>UAS Matematika Logika</strong>
+          dengan tujuan mengimplementasikan konsep logika proposisional dan
+          aljabar Boolean dalam studi kasus penentuan zakat.
+        </p>
+
+        <h3>Data Pembuat</h3>
+        <div>
+          <div class="img-profil">🧑‍🎓</div>
+        </div>
+        <ul>
+          <li>Nama Mahasiswa :M Arya Ramadhan</li>
+          <li>NIM : 256612006</li>
+          <li>Kelas : Informatika</li>
+          <li>Level Challenge : 5</li>
+        </ul>
+        <hr />
+        <h4>Info Dosen</h4>
+        <div>
+          <div class="img-profil">🧑‍💼</div>
+        </div>
+        <ul>
+          <li>Dosen : Iin Sholihin, M.Kom</li>
+          <li>NIDN : 5943765666130312</li>
+          <li>
+            Link :
+            <a href="https://kangsolihin.web.id">Kang Solihin Personal Web</a>
+          </li>
+        </ul>
+        <div class="note">
+          <strong>Catatan:</strong>
+          <span class="red bold"
+            >Silahkan ubah section ini sesuai desain kalian (bebas)!</span
+          >
+        </div>
+      </section>
+
+      <section id="infografis">
+        <h2>Panduan Infografis</h2>
+        <img src="infografis1.jpg" alt="infografis" />
+      </section>
+
+      <!-- Tabel Kebenaran -->
+      <section id="tabel">
+        <h2>Tabel Kebenaran Zakat</h2>
+<p>Logika: <b>Islam ∧ (Penghasilan ≥ Nisab ∨ Haul)</b></p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Islam</th>
+            <th>Penghasilan ≥ Nisab</th>
+            <th>Haul</th>
+            <th>Wajib Zakat</th>
+        </tr>
+    </thead>
+    <tbody id="tabelZakat"></tbody>
+</table>
+
+<div class="note">
+    <b>Catatan:</b> Wajib zakat jika beragama Islam dan memenuhi salah satu syarat:
+    penghasilan mencapai nisab atau sudah haul.
+</div>
+
+<script>
+    const data = [
+        [1, 1, 1],
+        [1, 1, 0],
+        [1, 0, 1],
+        [1, 0, 0],
+        [0, 1, 1],
+        [0, 1, 0],
+        [0, 0, 1],
+        [0, 0, 0]
+    ];
+
+    const tbody = document.getElementById("tabelZakat");
+
+    data.forEach(row => {
+        const islam = row[0];
+        const nisab = row[1];
+        const haul = row[2];
+
+        // Logika: Islam AND (Nisab OR Haul)
+        const wajibZakat = islam && (nisab || haul) ? 1 : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${islam}</td>
+            <td>${nisab}</td>
+            <td>${haul}</td>
+            <td><b>${wajibZakat}</b></td>
+        `;
+        tbody.appendChild(tr);
+    });
+</script>
+      </section>
+
+      <!-- Hukum Logika -->
+      <section id="hukum">
+        <h2>Hukum Logika</h2>
+        <p>
+          Hukum-hukum logika yang saya pakai pada perhitungan zakat ini antara
+          lain:
+        </p>
+
+        <ul>
+          <li>
+            <b>Hukum Komutatif</b>
+            <p><i>Implementasi pada</i>: Urutan pengecekan syarat zakat (nisab dan haul) tidak memengaruhi hasil keputusan.
+Baik nisab dicek lebih dulu atau haul dicek lebih dulu, hasil kewajiban zakat tetap sama.</p>
+          </li>
+          <li>
+            <b>Hukum Asosiatif</b>
+            <p><i>Implementasi pada</i>: Pengelompokan syarat zakat seperti:
+
+Beragama Islam
+
+Harta mencapai nisab
+
+Telah mencapai haul
+
+Semua syarat digabungkan dalam satu keputusan akhir tanpa memengaruhi hasil.</p>
+          </li>
+          <li>
+            <b>Hukum Identitas</b>
+            <p><i>Implementasi pada</i>: Input yang bernilai benar (valid) akan diproses, sedangkan input kosong atau nol tidak memengaruhi hasil perhitungan zakat.</p>
+          </li>
+          <li>
+            <b>Hukum Negasi</b>
+            <p><i>Implementasi pada</i>: Jika salah satu syarat zakat tidak terpenuhi (misalnya harta di bawah nisab atau haul belum tercapai), maka keputusan otomatis menjadi tidak wajib zakat.</p>
+          </li>
+          <li>
+            <b>Hukum Implikasi</b>
+            <p><i>Implementasi pada</i>: Sebaliknya, jika syarat tidak terpenuhi, maka hasilnya tidak wajib.</p>
+          </li>
+      </section>
+
+      <!-- Dalil Logika -->
+      <section id="dalil">
+        <h2>Dalil Zakat</h2>
+        <p>
+          Dalil zakat dan pendapat ulama yang menjadi acuan aplikasi ini antara
+          lain:
+        </p>
+
+        <ul>
+          <li>
+            <b>Dalil Quran</b>
+            <p><i>QS</i> At-Taubah ayat 103</p>
+            <p>“Ambillah zakat dari sebagian harta mereka, dengan zakat itu kamu membersihkan dan menyucikan mereka.”
+(QS. At-Taubah: 103)</p>
+          </li>
+          <li>
+            <b>Dalil Quran</b>
+            <p><i>QS</i> Al-Baqarah ayat 267</p>
+            <p>“Wahai orang-orang yang beriman! Infakkanlah sebagian dari hasil usahamu yang baik-baik…”
+(QS. Al-Baqarah: 267)</p>
+          </li>
+          <li>
+            <b>Hadits Nabi</b>
+            <p>“Islam dibangun atas lima perkara… menunaikan zakat…”<i>HR. Bukhari dan Muslim (shahih)</i></p>
+          </li>
+          <li>
+            <b>Hadits Nabi</b>
+            <p>"Tidak ada kewajiban zakat pada emas yang kurang dari 20 dinar.” <i>HR. Abu Dawud (hasan)</i></p>
+          </li>
+          <li>
+            <b>Ijtihad Ulama</b>
+            <p>Yusuf Al-Qaradawi</p>
+            <p>Perihal: Zakat Penghasilan</p>
+            <p>Penghasilan dari gaji, profesi, dan jasa wajib dizakati apabila telah mencapai nisab dan haul, dianalogikan (qiyas) dengan zakat emas dan perak.</p>
+          </li>
+          <li>
+            <b>Ijtihad Ulama</b>
+            <p>Majelis Ulama Indonesia (MUI)</p>
+            <p>Perihal: Zakat Uang & Aset Digital</p>
+            <p>Uang, tabungan, dan aset digital yang memiliki nilai dan disimpan hingga mencapai nisab wajib dikeluarkan zakatnya.</p>
+          </li>
+          <li>
+            <b>Qiyas (Analogi Hukum):
+Zakat penghasilan dan uang modern dianalogikan dengan zakat emas karena memiliki fungsi yang sama sebagai alat simpan nilai.</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Flowchart -->
+      <section id="algoritma">
+        <h2>Algoritma Hitung Zakat</h2>
+        <p>
+          Algoritma berikut menjelaskan alur logika penentuan kewajiban zakat.
+          Contoh algoritma secara deskriptif:
+        </p>
+
+        <ol>
+          <li>Mulai</li>
+          <li>Apakah beragama Islam?</li>
+          <li>Apakah harta mencapai nisab?</li>
+          <li>Apakah telah mencapai haul?</li>
+          <li>Jika semua YA → Wajib Zakat</li>
+          <li>Jika salah satu TIDAK → Tidak Wajib</li>
+          <li>Selesai</li>
+        </ol>
+        <hr />
+
+        <h2>Algoritma dalam Bentuk Pseudocode</h2>
+        <p>START</p>
+    <p>INPUT jenisZakat</p>
+
+    <p>IF jenisZakat = emas THEN</p>
+    <p>INPUT emas, haul</p>
+    <p>IF emas ≥ 85 AND haul ≥ 1 THEN</p>
+    <p>OUTPUT "Wajib Zakat"</p>
+    <p>ELSE</p>
+    <p>OUTPUT "Tidak Wajib Zakat"</p>
+    <p>ENDIF</p>
+
+    <p>ELSE IF jenisZakat = pertanian THEN</p>
+    <p>INPUT panen, irigasi, haul</p>
+    <p>IF panen ≥ 653 AND haul ≥ 1 THEN</p>
+    <p>IF irigasi = hujan THEN</p>
+    <p>zakat = panen × 0.05</p>
+    <p>ELSE</p>
+    <p>zakat = panen × 0.10</p>
+    <p>ENDIF</p>
+    <p>OUTPUT "Wajib Zakat"</p>
+    <p>ELSE</p>
+    <p>OUTPUT "Tidak Wajib Zakat"</p>
+    <p>ENDIF</p>
+
+    <p>END</p>
+  </div>
+
+      </section>
+
+      <!-- Kalkulator -->
+      <section id="kalkulator">
+      <h2>Kalkulator Zakat</h2>
+          <label>Jenis Zakat:</label>
+    <select id="jenisZakat" onchange="onJenisChange()">
+      <option value="emas">Emas</op1tion>
+      <option value="pertanian">Pertanian</option>
+      <option value="penghasilan">Penghasilan</option>
+    </select>
+
+    <!-- Panel EMAS -->
+    <div id="panel-emas" class="panel">
+      <label>
+        <input type="checkbox" id="cekEmas" onchange="toggleEmas()" />
+        Jumlah Emas (gram):
+      </label>
+      <input type="number" id="emas" placeholder="Masukkan jumlah emas" disabled value="0" min="0" />
+      <label>Lama Kepemilikan (tahun) — Haul:</label>
+      <input type="number" id="haulEmas" placeholder="Masukkan lama kepemilikan (tahun)" min="0" />
+      <div class="hint">Wajib jika emas ≥ 85 gram dan haul ≥ 1 tahun.</div>
+    </div>
+
+    <!-- Panel PERTANIAN -->
+    <div id="panel-pertanian" class="panel hidden">
+      <label>Jumlah Hasil Panen (kg):</label>
+      <input type="number" id="panenKg" placeholder="Contoh: 1000" min="0" />
+      <label>Jenis Irigasi:</label>
+      <select id="irigasi">
+        <option value="hujan">Hujan alami</option>
+        <option value="irigasi">Irigasi / berbiaya</option>
+      </select>
+      <label>Lama Kepemilikan (tahun):</label>
+      <input type="number" id="haulPertanian" placeholder="Masukkan haul (tahun)" min="0" />
+      <div class="hint">Nishab pertanian = 653 kg. Zakat 5% (hujan) atau 10% (irigasi).</div>
+    </div>
+
+    <!-- Panel PENGHASILAN -->
+    <div id="panel-penghasilan" class="panel hidden">
+      <label>Penghasilan per Bulan (Rp):</label>
+      <input type="number" id="gajiBulan" placeholder="Masukkan penghasilan per bulan" min="0" />
+      <label>Lama Simpanan (bulan):</label>
+      <input type="number" id="bulanSimpan" placeholder="Masukkan lama simpanan (bulan)" min="0" />
+      <label>Harga Emas per gram (Rp):</label>
+      <input type="number" id="hargaEmasGram" placeholder="Contoh: 1000000" min="0" />
+      <div class="hint">Nisab uang = 85 gram × harga emas/gram. Haul minimal 12 bulan.</div>
+    </div>
+
+    <button onclick="cekSemua()">Cek Zakat</button>
+
+    <div id="hasil"></div>
+    <div id="argumen"></div>
+  </div>
+
+  <!-- JavaScript langsung tetap di sini -->
+  <script>
+    function onJenisChange() {
+      const jenis = document.getElementById('jenisZakat').value;
+      document.getElementById('panel-emas').classList.add('hidden');
+      document.getElementById('panel-pertanian').classList.add('hidden');
+      document.getElementById('panel-penghasilan').classList.add('hidden');
+      if (jenis === 'emas') document.getElementById('panel-emas').classList.remove('hidden');
+      if (jenis === 'pertanian') document.getElementById('panel-pertanian').classList.remove('hidden');
+      if (jenis === 'penghasilan') document.getElementById('panel-penghasilan').classList.remove('hidden');
+      document.getElementById('hasil').innerHTML = '';
+      document.getElementById('argumen').innerHTML = '';
+    }
+
+    function toggleEmas() {
+      const cek = document.getElementById('cekEmas');
+      const emasInput = document.getElementById('emas');
+      if (cek.checked) {
+        emasInput.disabled = false;
+        emasInput.value = '';
+      } else {
+        emasInput.disabled = true;
+        emasInput.value = 0;
+      }
+    }
+
+    function cekSemua() {
+      const jenis = document.getElementById('jenisZakat').value;
+      if (jenis === 'emas') cekZakatEmas();
+      else if (jenis === 'pertanian') cekZakatPertanian();
+      else if (jenis === 'penghasilan') cekZakatPenghasilan();
+    }
+
+    function cekZakatEmas() {
+      const emas = parseFloat(document.getElementById('emas').value) || 0;
+      const haul = parseFloat(document.getElementById('haulEmas').value) || 0;
+      const hasilEl = document.getElementById('hasil');
+      const argEl = document.getElementById('argumen');
+
+      if (emas >= 85 && haul >= 1) {
+        hasilEl.innerHTML = '💰 Wajib Zakat (Emas)';
+        hasilEl.style.color = 'green';
+        argEl.innerHTML = `Anda wajib zakat karena memiliki ${emas} gram emas selama ${haul} tahun. Nishab = 85 gram.`;
+      } else if (emas < 85 && haul >= 1) {
+        hasilEl.innerHTML = '❌ Tidak Wajib Zakat';
+        hasilEl.style.color = 'red';
+        argEl.innerHTML = `Jumlah emas (${emas} gram) di bawah nishab 85 gram.`;
+      } else if (emas >= 85 && haul < 1) {
+        hasilEl.innerHTML = '❌ Tidak Wajib Zakat';
+        hasilEl.style.color = 'red';
+        argEl.innerHTML = `Emas Anda sudah cukup nishab (${emas} gram) tapi belum mencapai haul (${haul} tahun).`;
+      } else {
+        hasilEl.innerHTML = '❌ Tidak Wajib Zakat';
+        hasilEl.style.color = 'red';
+        argEl.innerHTML = `Belum memenuhi syarat zakat (emas ${emas} gram; haul ${haul} tahun).`;
+      }
+    }
+
+    function cekZakatPertanian() {
+      const panen = parseFloat(document.getElementById('panenKg').value) || 0;
+      const irigasi = document.getElementById('irigasi').value;
+      const haul = parseFloat(document.getElementById('haulPertanian').value) || 0;
+      const hasilEl = document.getElementById('hasil');
+      const argEl = document.getElementById('argumen');
+      const nishab = 653;
+      const tarif = (irigasi === 'irigasi') ? 0.10 : 0.05;
+      const zakat = panen * tarif;
+
+      if (panen >= nishab && haul >= 1) {
+        hasilEl.innerHTML = `💰 Wajib Zakat (Pertanian) — ${zakat.toFixed(2)} kg`;
+        hasilEl.style.color = 'green';
+        argEl.innerHTML = `Hasil panen ${panen} kg (nishab 653 kg) dengan irigasi ${irigasi}. Zakat ${tarif*100}% = ${zakat.toFixed(2)} kg.`;
+      } else {
+        hasilEl.innerHTML = '❌ Tidak Wajib Zakat (Pertanian)';
+        hasilEl.style.color = 'red';
+        argEl.innerHTML = `Belum memenuhi nishab (${panen} kg) atau haul (${haul} tahun).`;
+      }
+    }
+
+    function cekZakatPenghasilan() {
+      const gaji = parseFloat(document.getElementById('gajiBulan').value) || 0;
+      const bulan = parseFloat(document.getElementById('bulanSimpan').value) || 0;
+      const harga = parseFloat(document.getElementById('hargaEmasGram').value) || 0;
+      const hasilEl = document.getElementById('hasil');
+      const argEl = document.getElementById('argumen');
+      const nisab = 85 * harga;
+      const total = gaji * bulan;
+
+      if (nisab === 0) {
+        hasilEl.innerHTML = '⚠️ Masukkan harga emas per gram.';
+        hasilEl.style.color = 'orange';
+        return;
+      }
+
+      if (total >= nisab && bulan >= 12) {
+        const zakat = total * 0.025;
+        hasilEl.innerHTML = `💰 Wajib Zakat (Penghasilan) — Rp ${zakat.toLocaleString()}`;
+        hasilEl.style.color = 'green';
+        argEl.innerHTML = `Total Rp ${total.toLocaleString()} ≥ nisab Rp ${nisab.toLocaleString()} selama ${bulan} bulan. Zakat 2.5% = Rp ${zakat.toLocaleString()}.`;
+      } else {
+        hasilEl.innerHTML = '❌ Tidak Wajib Zakat (Penghasilan)';
+        hasilEl.style.color = 'red';
+        argEl.innerHTML = `Belum memenuhi nisab (${total.toLocaleString()} < ${nisab.toLocaleString()}) atau belum 12 bulan.`;
+      }
+    }
+  </script>
+  <div id="hasil"></div>
+  <div id="argumen"></div>
+</section>
+
+    </main>
+
+    <footer>UAS Matematika Logika © 2025</footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
